@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="schema" content="AAI-E-MC2-S02-RES01">
+<meta name="mapped-pc" content="PC 3.1 to 3.5">
+<title>Resources · Deep Practice in Your Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="saa-header">
+    <div class="saa-brand">
+      <img src="assets/logo-mark.webp" alt="">
+      <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+    </div>
+  </div>
+
+  <main class="saa-card main">
+    <div class="saa-eyebrow">Resources · Section 2.2</div>
+    <h1>Resources · Deep Practice in Your Arena</h1>
+    <p class="subtitle">Free, open links for finding the right source and checking your numbers. Pick one to try this week.</p>
+
+    <div class="pills" id="pills" role="group" aria-label="Show resources about"></div>
+    <p class="showing" id="showing" role="status" aria-live="polite"></p>
+
+    <div id="list" class="list"></div>
+
+    <p class="foot-note" id="footnote"></p>
+    <span class="schema">AAI-E-MC2-S02-RES01 · PC 3.1 to 3.5</span>
+  </main>
+
+</div>
+
+<div class="pickbar" id="pickbar" hidden role="status" aria-live="polite">
+  <div class="pickbar-in">
+    <span class="pk-lab">Your pick</span>
+    <span class="pk-name" id="pkname"></span>
+    <button type="button" class="saa-btn-link" id="pkclear">Clear</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Internal verification log · Resources · Deep Practice in Your Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1100px}
+.wrap > * + *{margin-top:16px}
+h2{margin-top:26px;font-size:20px}
+.note{background:var(--amber-tint);border:1px solid var(--amber-line);border-radius:12px;padding:12px 16px;color:var(--ivory);font-size:14px}
+.scroll{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--glass-3);color:var(--ivory);font-weight:700}
+td a{word-break:break-all}
+.pend{color:var(--amber-2);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+li{font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="saa-header"><div class="saa-brand"><img src="assets/logo-mark.webp" alt=""><span>SWIFT&nbsp;AI&nbsp;ACADEMY</span></div></div>
+  <h1>Internal verification log</h1>
+  <p class="subtitle">AAI-E-MC2-S02-RES01 · Resources · Deep Practice in Your Arena · draft v0.1 · not for learners</p>
+  <div class="note"><b>Do not launch yet.</b> The brief says no link goes live until a person has opened it on a phone. The checks below were done by a script, plus a desktop browser for five links (R01, R05, R07, R08, R09). The phone check, captions check and sign-offs are still open.</div>
+
+  <h2>Inclusion rules used</h2>
+  <ul>
+    <li>Official or institutionally credible source first.</li>
+    <li>Free to open. Any sign-in is stated on the card.</li>
+    <li>Teaches judgement, steps or checking. Generic prompt lists left out.</li>
+    <li>Adds something the core assets do not already teach.</li>
+    <li>Language: English only for this release. No resource in Gujarati was added, so none is included only to fill a quota. Mapped criteria shown as a range only: <b id="pc"></b>.</li>
+  </ul>
+
+  <h2>Verification log</h2>
+  <div class="row"><button type="button" class="saa-btn-secondary" id="csv">Download CSV</button></div>
+  <div class="scroll"><table id="t"></table></div>
+
+  <h2>Open before launch</h2>
+  <ul>
+    <li>Open every link on a phone. Note load time, text size and any pop-ups. Fill the "Phone check" column.</li>
+    <li>Check captions or transcript on videos. Only R05 (trade videos) and R09 (short videos) carry video. Check captions or transcripts there.</li>
+    <li>Confirm licences and terms of use for every item. Only R07, R08 and R06 have a licence mentioned, and that came from a search result, not the page.</li>
+    <li>Confirm sign-in rules on a fresh phone: R07 and R08 (account for progress), R09 (optional account), R02 (registration only to apply).</li>
+    <li>R04 and R09 are school level, and R06 and R09 are US sources. A content expert should confirm each still fits ITI and first-year learners. R03 (Gazette) is the hardest read.</li>
+    <li>Sign-off: content expert, accessibility reviewer, production owner. Re-check all links by the review date.</li>
+  </ul>
+
+  <h2>Change log</h2>
+  <div class="scroll"><table style="min-width:0"><tr><th>Version</th><th>Date</th><th>Change</th></tr>
+  <tr><td>v0.1</td><td id="dt"></td><td>First draft. 10 English resources. Links checked by script. Five also opened in a desktop browser. Dropped after checking: the PIB Fact Check log-in page (a submission form, not a learner resource) and a Check, Please course copy (marked under construction).</td></tr></table></div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var R=window.RES;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.getElementById('pc').textContent=R.pc;
+  document.getElementById('dt').textContent=R.checked;
+  var h='<tr><th>ID</th><th>Title</th><th>Provider</th><th>Link</th><th>Language</th><th>Format</th><th>Level</th><th>Est. time</th><th>Access</th><th>Why included</th><th>Date checked</th><th>Check method and notes</th><th>Phone check</th></tr>';
+  R.items.forEach(function(i){
+    h+='<tr><td>'+i.id+'</td><td>'+esc(i.title)+'</td><td>'+esc(i.provider)+'</td><td><a href="'+esc(i.url)+'" target="_blank" rel="noopener noreferrer">'+esc(i.url)+'</a></td><td>English</td><td>'+esc(i.format)+'</td><td>'+esc(i.level)+'</td><td>'+esc(i.time)+'</td><td>'+esc(i.access)+'</td><td>'+esc(i.why+' '+i.add)+'</td><td>'+R.checked+'</td><td>'+esc(i.note)+'</td><td class="pend">Pending</td></tr>';
+  });
+  document.getElementById('t').innerHTML=h;
+  function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+  document.getElementById('csv').onclick=function(){
+    var head=['id','title','provider','url','language','format','level','estimated_time','access','why_included','what_it_adds','arena','focus','date_checked','review_by','notes','phone_check'];
+    var rows=R.items.map(function(i){return [i.id,i.title,i.provider,i.url,'English',i.format,i.level,i.time,i.access,i.why,i.add,i.arena,i.focus.join('|'),R.checked,R.review,i.note,'pending'].map(q).join(',')});
+    var b=new Blob(['﻿'+[head.join(',')].concat(rows).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='resources-verification-log.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  };
+})();
+</script>
+</body>
+</html>
